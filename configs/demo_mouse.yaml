@@ -1,0 +1,12 @@
+# 演示配置：合成输入源驱动鼠标模式（无需摄像头）
+tracking:
+  source: synthetic
+  scenario: mouse_demo
+camera:
+  preview: false
+auto_profile: false
+security:
+  pause_on_own_window: true
+  start_paused: true
+ui:
+  hud: true

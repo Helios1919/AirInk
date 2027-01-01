@@ -1,0 +1,31 @@
+[project]
+name = "airink"
+version = "1.0.0"
+description = "AirInk 隔空绘控 - 基于 MediaPipe 的 Windows 隔空鼠标与绘画交互系统"
+requires-python = ">=3.10,<3.13"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "AirInk Team" }]
+dependencies = [
+    "mediapipe>=0.10.14",
+    "opencv-python>=4.8",
+    "numpy>=1.24",
+    "PySide6>=6.6",
+    "PyYAML>=6.0",
+    "Pillow>=10.0",
+    "psutil>=5.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["airink*"]

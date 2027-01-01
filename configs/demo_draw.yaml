@@ -1,0 +1,13 @@
+# 演示配置：合成输入源驱动绘画模式（用于自有画板 / Paint 演示）
+tracking:
+  source: synthetic
+  scenario: draw_demo
+camera:
+  preview: false
+mode: draw
+auto_profile: false
+security:
+  pause_on_own_window: true
+  start_paused: true
+ui:
+  hud: true

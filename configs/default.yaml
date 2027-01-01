@@ -1,0 +1,109 @@
+# AirInk 隔空绘控 - 默认配置
+# 运行后用户修改会保存到 %APPDATA%\AirInk\config.yaml（Windows）
+# 或 ~/.config/AirInk/config.yaml（其他系统）
+
+camera:
+  index: 0
+  width: 1280
+  height: 720
+  fps: 30
+  mirror: true
+  preview: true
+
+tracking:
+  model_path: models/hand_landmarker.task
+  max_hands: 1
+  min_hand_detection_confidence: 0.6
+  min_hand_presence_confidence: 0.6
+  min_tracking_confidence: 0.6
+  source: camera           # camera / synthetic / replay
+  scenario: mouse_demo     # synthetic: mouse_demo / draw_demo / calibration
+  replay_file: ""
+
+mapping:
+  mode: absolute
+  monitor: primary         # primary / all / index:1 / index:2 ...
+  smoothing: one_euro      # off / ema / one_euro
+  comfort: 0.80            # 舒适区：只使用画面中央 80% 的区域映射全屏
+  ema_alpha: 0.35
+  one_euro:
+    min_cutoff: 1.0
+    beta: 0.02
+    d_cutoff: 1.0
+  calibration: null
+
+gestures:
+  pinch_enter: 0.30
+  pinch_exit: 0.45
+  pinch_min_index_angle: 120
+  extend_angle: 160
+  extend_tip_ratio: 1.12
+  click_max_ms: 220
+  click_max_px: 6
+  drag_hold_ms: 220
+  double_click_ms: 350
+  right_click_hold_ms: 350
+  scroll_enter_ms: 150
+  scroll_gain: 1200        # 轮齿单位 / 归一化画面高度（120 = Windows 标准一格）
+  confirm_frames: 2
+  cooldown_ms: 150
+  lost_hand_ms: 250
+  palm_pause_ms: 150
+  anchor_wait_ms: 80
+  anchor_max_px: 6
+  pressure_min: 0.15
+  pressure_max: 1.00
+  pressure_close: 0.05
+  pressure_open: 0.45
+  v_min_spread: 0.35
+  two_finger_max_spread: 0.25
+  palm_min_extended: 4
+  fist_max_extended: 1
+
+mode: mouse
+auto_profile: true
+
+hotkeys:
+  pause: "Ctrl+Alt+P"
+  mouse: "Ctrl+Alt+1"
+  draw: "Ctrl+Alt+2"
+  emergency: "Ctrl+Alt+Q"
+  undo: "Ctrl+Alt+Z"
+
+security:
+  pause_on_own_window: true
+  start_paused: true
+
+ui:
+  hud: true
+  hud_opacity: 0.85
+  hud_scale: 1.0
+  theme: dark
+  show_skeleton: true
+
+profiles:
+  mspaint:
+    match_process: ["mspaint.exe"]
+    mode: draw
+    target: external
+    match_title: ""
+  krita:
+    match_process: ["krita.exe"]
+    mode: draw
+    target: external
+    match_title: ""
+  explorer:
+    match_process: ["explorer.exe"]
+    mode: mouse
+    target: system
+    match_title: ""
+  browser:
+    match_process: ["chrome.exe", "msedge.exe", "firefox.exe"]
+    mode: mouse
+    target: system
+    match_title: ""
+  powerpoint:
+    match_process: ["powerpnt.exe", "wpp.exe"]
+    mode: mouse
+    target: system
+    match_title: ""

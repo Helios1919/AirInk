@@ -1,0 +1,11 @@
+# AirInk 运行依赖（Python 3.10-3.12，推荐 3.11）
+mediapipe>=0.10.14
+opencv-python>=4.8
+numpy>=1.24
+PySide6>=6.6
+PyYAML>=6.0
+Pillow>=10.0
+psutil>=5.9
+
+# 测试与打包（可选）
+pytest>=8.0
